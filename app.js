@@ -5,69 +5,488 @@ const FORM_LABELS = {
   causativePassive: "使役被動",
 };
 
-const GROUP_LABELS = {
-  godan: "五段",
-  ichidan: "一段",
-  irregular: "不規則",
-};
-
-const MODE_LABELS = {
-  cloze: "情境填空",
-};
-
-const A_ROW = {
-  う: "わ",
-  く: "か",
-  ぐ: "が",
-  す: "さ",
-  つ: "た",
-  ぬ: "な",
-  ぶ: "ば",
-  む: "ま",
-  る: "ら",
-};
-
-const VERBS = [
-  ["書く", "かく", "寫", "godan", "手紙を", "寫信"],
-  ["聞く", "きく", "聽、問", "godan", "音楽を", "聽音樂"],
-  ["歩く", "あるく", "走路", "godan", "駅まで", "走到車站"],
-  ["働く", "はたらく", "工作", "godan", "休日も", "假日也工作"],
-  ["泳ぐ", "およぐ", "游泳", "godan", "プールで", "在泳池游泳"],
-  ["急ぐ", "いそぐ", "趕急", "godan", "駅まで", "趕去車站"],
-  ["話す", "はなす", "說話", "godan", "日本語を", "說日文"],
-  ["探す", "さがす", "尋找", "godan", "鍵を", "找鑰匙"],
-  ["待つ", "まつ", "等待", "godan", "駅前で", "在車站前等待"],
-  ["立つ", "たつ", "站立", "godan", "入口に", "站在入口"],
-  ["遊ぶ", "あそぶ", "玩", "godan", "公園で", "在公園玩"],
-  ["呼ぶ", "よぶ", "叫、邀請", "godan", "名前を", "叫名字"],
-  ["読む", "よむ", "讀", "godan", "本を", "讀書"],
-  ["飲む", "のむ", "喝", "godan", "薬を", "吃藥"],
-  ["買う", "かう", "買", "godan", "新しい靴を", "買新鞋"],
-  ["使う", "つかう", "使用", "godan", "この道具を", "使用這個工具"],
-  ["歌う", "うたう", "唱歌", "godan", "歌を", "唱歌"],
-  ["売る", "うる", "賣", "godan", "古い本を", "賣舊書"],
-  ["走る", "はしる", "跑", "godan", "校庭を", "在操場跑"],
-  ["帰る", "かえる", "回去", "godan", "先に", "先回去"],
-  ["切る", "きる", "切", "godan", "野菜を", "切蔬菜"],
-  ["見る", "みる", "看", "ichidan", "映画を", "看電影"],
-  ["食べる", "たべる", "吃", "ichidan", "朝ご飯を", "吃早餐"],
-  ["起きる", "おきる", "起床", "ichidan", "朝六時に", "早上六點起床"],
-  ["寝る", "ねる", "睡覺", "ichidan", "早く", "早點睡"],
-  ["教える", "おしえる", "教", "ichidan", "文法を", "教文法"],
-  ["考える", "かんがえる", "思考", "ichidan", "解決方法を", "思考解決方法"],
-  ["開ける", "あける", "打開", "ichidan", "窓を", "打開窗戶"],
-  ["閉める", "しめる", "關上", "ichidan", "ドアを", "關門"],
-  ["借りる", "かりる", "借入", "ichidan", "お金を", "借錢"],
-  ["信じる", "しんじる", "相信", "ichidan", "友だちの話を", "相信朋友的話"],
-  ["捨てる", "すてる", "丟掉", "ichidan", "古い服を", "丟掉舊衣服"],
-  ["決める", "きめる", "決定", "ichidan", "予定を", "決定行程"],
-  ["する", "する", "做", "irregular", "掃除を", "打掃"],
-  ["勉強する", "べんきょうする", "讀書", "irregular", "漢字を", "讀漢字"],
-  ["運動する", "うんどうする", "運動", "irregular", "毎朝", "每天早上運動"],
-  ["予約する", "よやくする", "預約", "irregular", "レストランを", "預約餐廳"],
-  ["来る", "くる", "來", "irregular", "学校へ", "來學校"],
-  ["連れて来る", "つれてくる", "帶來", "irregular", "弟を", "帶弟弟來"],
-].map(([dictionary, reading, meaning, group, phrase, action]) => buildVerb(dictionary, reading, meaning, group, phrase, action));
+const QUESTION_BANK = [
+  {
+    id: "q01",
+    target: "causative",
+    tags: ["責任判斷", "使役", "業務"],
+    sentence: "納期が迫っているとはいえ、新人にここまでの量の資料を一晩で ___ のは無理がある。",
+    options: ["読ませる", "読まれる", "読まされる", "読む"],
+    answer: "読ませる",
+    translation: "雖然截止日快到了，但要新人一晚讀完這麼多資料也太勉強了。",
+    cue: "「新人に」後面接動作，整句在評價『讓新人做』這件事是否合理。",
+    explanation: "句子的主題不是新人被迫的感受，而是安排者讓新人做這件事本身，所以用使役。",
+    wrongNotes: {
+      読む: "新人自己主動讀，無法接在「新人に」後面表達安排。",
+      読まれる: "被動會變成資料或某人被讀，和句意不合。",
+      読まされる: "焦點會落在新人被迫讀，這句焦點是『讓新人讀』這個安排是否過分。",
+    },
+  },
+  {
+    id: "q02",
+    target: "causativePassive",
+    tags: ["被迫", "使役被動", "職場"],
+    sentence: "会議で反対意見を述べたばかりに、彼はその後の報告書をすべて一人で ___ ことになった。",
+    options: ["書く", "書かれる", "書かせる", "書かされる"],
+    answer: "書かされる",
+    translation: "就因為在會議上提出反對意見，他後來被迫一個人寫全部的報告書。",
+    cue: "「ばかりに」帶有不情願的後果，主語實際做了動作但不是出於自願。",
+    explanation: "主語彼是實際寫報告的人，但這件事是被迫承擔的結果，應選使役被動。",
+    wrongNotes: {
+      書く: "只表示自己寫，少了被迫承擔的語感。",
+      書かれる: "表示被寫，主語不會是寫報告的人。",
+      書かせる: "表示他讓別人寫，和『一人で』矛盾。",
+    },
+  },
+  {
+    id: "q03",
+    target: "passive",
+    tags: ["受害被動", "被動", "日常"],
+    sentence: "大事な説明をしている最中に隣で大声で ___ 、肝心なところが聞き取れなかった。",
+    options: ["話した", "話された", "話させた", "話さされた"],
+    answer: "話された",
+    translation: "正在說明重要事項時，旁邊有人大聲說話，害我沒聽到關鍵部分。",
+    cue: "主語省略，但說話者受到別人的動作影響，這是受害被動。",
+    explanation: "不是單純描述別人說話，而是說話者因對方的行為受害，所以用被動。",
+    wrongNotes: {
+      話した: "只是主動說話，沒有受害感。",
+      話させた: "表示讓某人說話，句中沒有安排者。",
+      話さされた: "表示被迫說話，但實際說話的人不是說話者本人。",
+    },
+  },
+  {
+    id: "q04",
+    target: "active",
+    tags: ["自主判斷", "主動", "評論"],
+    sentence: "周囲が止めたにもかかわらず、彼は自分の判断で最後まで計画を ___ 。",
+    options: ["進めた", "進められた", "進めさせた", "進めさせられた"],
+    answer: "進めた",
+    translation: "即使周圍的人阻止，他仍憑自己的判斷把計畫推進到最後。",
+    cue: "「自分の判断で」明確表示主語主動決定並行動。",
+    explanation: "句子強調主語自己的判斷與行動，因此用主動。",
+    wrongNotes: {
+      進められた: "被動會變成計畫被推進或他被迫推進，與自分の判断で矛盾。",
+      進めさせた: "表示他讓別人推進。",
+      進めさせられた: "表示他被迫推進，和自主判斷相反。",
+    },
+  },
+  {
+    id: "q05",
+    target: "causative",
+    tags: ["許可", "使役", "教育"],
+    sentence: "失敗も経験のうちだとして、先生は学生に最後まで自分で ___ 。",
+    options: ["考えた", "考えられた", "考えさせた", "考えさせられた"],
+    answer: "考えさせた",
+    translation: "老師認為失敗也是經驗的一部分，所以讓學生自己思考到最後。",
+    cue: "使役不一定是強迫，也可以表示允許或放手讓對方做。",
+    explanation: "先生是安排者，學生是實際思考的人；語氣偏教育性的使役。",
+    wrongNotes: {
+      考えた: "主語會變成老師自己思考。",
+      考えられた: "被動或可能的語感都不符合『先生は学生に』。",
+      考えさせられた: "表示老師被迫思考，主語和語意都不合。",
+    },
+  },
+  {
+    id: "q06",
+    target: "passive",
+    tags: ["物主被動", "被動", "受害"],
+    sentence: "電車で居眠りをしている間に財布を ___ 、その日の予定がすべて狂ってしまった。",
+    options: ["盗んだ", "盗まれた", "盗ませた", "盗まされた"],
+    answer: "盗まれた",
+    translation: "在電車上打瞌睡時錢包被偷，導致當天所有行程都亂了。",
+    cue: "日文常用「財布を盗まれた」表達自己的東西被偷而受害。",
+    explanation: "錢包是被偷的對象，說話者是受害者，因此用被動。",
+    wrongNotes: {
+      盗んだ: "變成自己偷了錢包。",
+      盗ませた: "表示讓別人偷。",
+      盗まされた: "表示被迫去偷，語意完全不同。",
+    },
+  },
+  {
+    id: "q07",
+    target: "causativePassive",
+    tags: ["不本意", "使役被動", "家庭"],
+    sentence: "休みの日ぐらい寝ていたかったのに、朝から父に庭の掃除を ___ 。",
+    options: ["する", "される", "させる", "させられる"],
+    answer: "させられる",
+    translation: "難得休假本想睡覺，卻一大早就被父親逼著打掃庭院。",
+    cue: "「寝ていたかったのに」提示主語不情願，後面是被迫做。",
+    explanation: "主語實際做打掃，但不是自願，而是父親要求，所以用使役被動。",
+    wrongNotes: {
+      する: "只表示自己做，沒有被迫感。",
+      される: "表示被做，不能表示自己被迫去打掃。",
+      させる: "表示自己讓別人做。",
+    },
+  },
+  {
+    id: "q08",
+    target: "causative",
+    tags: ["讓步", "使役", "管理"],
+    sentence: "多少時間がかかってもかまわないから、今回は部下に一から資料を ___ つもりだ。",
+    options: ["作る", "作られる", "作らせる", "作らされる"],
+    answer: "作らせる",
+    translation: "即使花點時間也沒關係，這次我打算讓部下從零開始做資料。",
+    cue: "說話者是安排者，部下是實際做資料的人。",
+    explanation: "主語打算讓部下做，語氣是培養或安排，不是部下被迫的視角。",
+    wrongNotes: {
+      作る: "表示說話者自己做資料。",
+      作られる: "表示資料被做出來，焦點不對。",
+      作らされる: "表示說話者被迫做資料。",
+    },
+  },
+  {
+    id: "q09",
+    target: "passive",
+    tags: ["評價被動", "被動", "心理"],
+    sentence: "自分ではよかれと思ってしたことだったが、周囲からは余計なことをしたと ___ しまった。",
+    options: ["思った", "思われて", "思わせて", "思わされて"],
+    answer: "思われて",
+    translation: "自己以為是好意，但周圍的人卻認為那是多管閒事。",
+    cue: "「周囲から」表示評價來源，主語承受他人的看法。",
+    explanation: "這裡是『被周圍的人認為』，所以用被動。",
+    wrongNotes: {
+      思った: "變成自己這麼想。",
+      思わせて: "表示讓周圍的人這麼想，語法上可行但不接後面的しまった語感。",
+      思わされて: "表示被迫去想，和他人評價不同。",
+    },
+  },
+  {
+    id: "q10",
+    target: "active",
+    tags: ["決意", "主動", "文章語"],
+    sentence: "批判を受けることは覚悟の上で、彼女はあえて本名で意見を ___ 。",
+    options: ["述べた", "述べられた", "述べさせた", "述べさせられた"],
+    answer: "述べた",
+    translation: "她明知會受到批評，仍敢用本名發表意見。",
+    cue: "「覚悟の上で」「あえて」都表示主體有意識地選擇行動。",
+    explanation: "主語自己決定表達意見，所以用主動。",
+    wrongNotes: {
+      述べられた: "變成被陳述或被迫陳述，削弱主體性。",
+      述べさせた: "表示她讓別人發表意見。",
+      述べさせられた: "表示她被迫發表，和あえて矛盾。",
+    },
+  },
+  {
+    id: "q11",
+    target: "causativePassive",
+    tags: ["制度批判", "使役被動", "文章語"],
+    sentence: "制度上の都合という理由だけで、利用者は何度も同じ書類を ___ ている。",
+    options: ["提出して", "提出され", "提出させ", "提出させられ"],
+    answer: "提出させられ",
+    translation: "只因制度上的理由，使用者被迫一再提交同樣的文件。",
+    cue: "利用者是實際提交的人，但原因是制度要求。",
+    explanation: "主語被制度迫使做動作，因此是使役被動。",
+    wrongNotes: {
+      提出して: "只表示使用者提交，少了制度迫使的批判語氣。",
+      提出され: "表示文件被提交，主語利用者不合。",
+      提出させ: "表示利用者讓別人提交。",
+    },
+  },
+  {
+    id: "q12",
+    target: "passive",
+    tags: ["尊敬干擾", "被動", "新聞語"],
+    sentence: "新しい方針は十分な説明のないまま突然 ___ ため、現場では混乱が広がった。",
+    options: ["発表した", "発表された", "発表させた", "発表させられた"],
+    answer: "発表された",
+    translation: "新方針在沒有充分說明的情況下突然被公布，因此現場一片混亂。",
+    cue: "主語是方針，方針不是自己公布，而是被公布。",
+    explanation: "物作主語時，常用被動描述公告、決定、實施等事件。",
+    wrongNotes: {
+      発表した: "方針不能自己發表。",
+      発表させた: "表示方針讓某人發表，不自然。",
+      発表させられた: "表示方針被迫發表，不合語意。",
+    },
+  },
+  {
+    id: "q13",
+    target: "causative",
+    tags: ["放任", "使役", "教育"],
+    sentence: "親が先回りして答えを教えるより、子どもに試行錯誤を ___ ほうが学びは深い。",
+    options: ["する", "される", "させる", "させられる"],
+    answer: "させる",
+    translation: "比起父母搶先告訴答案，讓孩子嘗試錯誤更能深化學習。",
+    cue: "這裡的使役是『讓其經驗』，不是強迫。",
+    explanation: "父母或教育者安排孩子經歷試錯，因此用使役。",
+    wrongNotes: {
+      する: "變成孩子自己做，但句型是「子どもに」。",
+      される: "表示被做，不合試行錯誤。",
+      させられる: "表示孩子被迫，這句語氣是教育上的放手。",
+    },
+  },
+  {
+    id: "q14",
+    target: "causativePassive",
+    tags: ["同調壓力", "使役被動", "心理"],
+    sentence: "本当は納得していなかったが、その場の空気に逆らえず、結局賛成意見を ___ 。",
+    options: ["言った", "言われた", "言わせた", "言わされた"],
+    answer: "言わされた",
+    translation: "其實並不認同，但無法違抗當場氣氛，最後被迫說出贊成意見。",
+    cue: "「納得していなかった」「逆らえず」都表示不情願。",
+    explanation: "主語最後說了話，但那不是自主表態，而是情境壓力造成的結果。",
+    wrongNotes: {
+      言った: "只表示說了，少了被迫感。",
+      言われた: "表示被別人說。",
+      言わせた: "表示讓別人說。",
+    },
+  },
+  {
+    id: "q15",
+    target: "passive",
+    tags: ["迷惑被動", "被動", "日常"],
+    sentence: "締め切り直前に担当者に突然 ___ 、こちらで一から確認し直す羽目になった。",
+    options: ["辞めた", "辞められた", "辞めさせた", "辞めさせられた"],
+    answer: "辞められた",
+    translation: "截止前負責人突然辭職，害我方不得不從頭確認。",
+    cue: "自己不是辭職的人，但因對方辭職而受害，這是迷惑被動。",
+    explanation: "日文會用被動表達他人的動作對自己造成困擾。",
+    wrongNotes: {
+      辞めた: "只是負責人辭職，沒有說出受害視角。",
+      辞めさせた: "表示我方讓負責人辭職。",
+      辞めさせられた: "表示主語被迫辭職，不合文意。",
+    },
+  },
+  {
+    id: "q16",
+    target: "active",
+    tags: ["自發行動", "主動", "論述"],
+    sentence: "上司に促されたわけではなく、彼は問題の重大さに気づいて自ら調査を ___ 。",
+    options: ["始めた", "始められた", "始めさせた", "始めさせられた"],
+    answer: "始めた",
+    translation: "不是上司催促，而是他意識到問題嚴重性後主動開始調查。",
+    cue: "「促されたわけではなく」「自ら」明確排除被迫。",
+    explanation: "主語主動開始調查，用主動形。",
+    wrongNotes: {
+      始められた: "可能或被動語感都會削弱自ら的意思。",
+      始めさせた: "表示他讓別人開始。",
+      始めさせられた: "表示被迫開始，和句中線索相反。",
+    },
+  },
+  {
+    id: "q17",
+    target: "causative",
+    tags: ["管理責任", "使役", "安全"],
+    sentence: "危険性を十分に理解していない作業員に機械を ___ べきではない。",
+    options: ["使う", "使われる", "使わせる", "使わされる"],
+    answer: "使わせる",
+    translation: "不應讓尚未充分理解危險性的作業員使用機器。",
+    cue: "「作業員に」加上「べきではない」是在批評讓人做的安排。",
+    explanation: "讓作業員使用機器是管理者的安排，因此用使役。",
+    wrongNotes: {
+      使う: "表示作業員使用，但句型需要讓其使用。",
+      使われる: "表示機器被使用，焦點不同。",
+      使わされる: "表示作業員被迫使用，但句子在談管理者不該讓其使用。",
+    },
+  },
+  {
+    id: "q18",
+    target: "passive",
+    tags: ["新聞語", "被動", "事件"],
+    sentence: "関係者の証言によれば、問題のデータは会議の直前に ___ という。",
+    options: ["消した", "消された", "消させた", "消さされた"],
+    answer: "消された",
+    translation: "據相關人士證言，有問題的資料在會議前夕被刪除了。",
+    cue: "主語是データ，資料不能自己刪除。",
+    explanation: "資料是被刪除的對象，動作者不明或不想明說時用被動。",
+    wrongNotes: {
+      消した: "資料不能自己刪除。",
+      消させた: "表示資料讓別人刪除，不自然。",
+      消さされた: "表示被迫刪除，但主語不是刪除的人。",
+    },
+  },
+  {
+    id: "q19",
+    target: "causativePassive",
+    tags: ["責任轉嫁", "使役被動", "職場"],
+    sentence: "本来なら上司が説明すべき内容まで、なぜか新人の私が取引先に ___ 。",
+    options: ["説明した", "説明された", "説明させた", "説明させられた"],
+    answer: "説明させられた",
+    translation: "連本來應該由上司說明的內容，不知為何也被迫由新人如我向客戶說明。",
+    cue: "「本来なら上司が」「なぜか新人の私が」帶有被迫承擔不合理任務。",
+    explanation: "主語是實際說明的人，但任務被不合理地推給他，所以用使役被動。",
+    wrongNotes: {
+      説明した: "只表示我說明，沒有責任被轉嫁的語氣。",
+      説明された: "表示我被說明。",
+      説明させた: "表示我讓別人說明。",
+    },
+  },
+  {
+    id: "q20",
+    target: "causative",
+    tags: ["許可", "使役", "組織"],
+    sentence: "本人の希望を尊重し、会社は一年間海外で研究を ___ ことにした。",
+    options: ["続ける", "続けられる", "続けさせる", "続けさせられる"],
+    answer: "続けさせる",
+    translation: "公司尊重本人的希望，決定讓他在海外繼續研究一年。",
+    cue: "使役可以表示許可，尤其和希望を尊重し一起出現。",
+    explanation: "公司允許本人繼續研究，因此是使役，不是強迫。",
+    wrongNotes: {
+      続ける: "主語會變成公司自己繼續研究。",
+      続けられる: "可能或被動皆不符合会社は本人に的關係。",
+      続けさせられる: "表示公司被迫繼續，主語關係錯。",
+    },
+  },
+  {
+    id: "q21",
+    target: "active",
+    tags: ["論文語", "主動", "判斷"],
+    sentence: "先行研究の問題点を踏まえ、本稿では調査対象を三つの地域に ___ 。",
+    options: ["限る", "限られる", "限らせる", "限らされる"],
+    answer: "限る",
+    translation: "基於先行研究的問題點，本文將調查對象限定於三個地區。",
+    cue: "論文作者自己設定研究範圍，沒有被動或使役關係。",
+    explanation: "本稿では常用主動表述本文的處理方式。",
+    wrongNotes: {
+      限られる: "表示被限定，多用於客觀限制，不符合作者主動設定。",
+      限らせる: "表示讓別人限定。",
+      限らされる: "表示被迫限定，句中沒有外力。",
+    },
+  },
+  {
+    id: "q22",
+    target: "passive",
+    tags: ["規則", "被動", "公告"],
+    sentence: "安全上の理由から、会場内への飲食物の持ち込みは固く ___ ている。",
+    options: ["禁じ", "禁じられ", "禁じさせ", "禁じさせられ"],
+    answer: "禁じられ",
+    translation: "基於安全理由，嚴格禁止攜帶飲食物進入會場。",
+    cue: "規則或制度中常用被動表達『被禁止』。",
+    explanation: "持ち込み是被禁止的事項，主語不是禁止者，所以用被動。",
+    wrongNotes: {
+      禁じ: "主動禁止，缺少禁止者。",
+      禁じさせ: "表示讓某人禁止。",
+      禁じさせられ: "表示被迫禁止，語意不自然。",
+    },
+  },
+  {
+    id: "q23",
+    target: "causativePassive",
+    tags: ["制度批判", "使役被動", "生活"],
+    sentence: "窓口の手続きが複雑で、利用者は同じ説明を何度も ___ 。",
+    options: ["繰り返す", "繰り返される", "繰り返させる", "繰り返させられる"],
+    answer: "繰り返させられる",
+    translation: "窗口手續很複雜，使用者被迫一次又一次重複同樣的說明。",
+    cue: "利用者實際重複說明，但原因是不合理的制度流程。",
+    explanation: "主語被制度迫使做動作，屬於使役被動。",
+    wrongNotes: {
+      繰り返す: "只描述重複，少了被迫感。",
+      繰り返される: "表示說明被重複，主語利用者不合。",
+      繰り返させる: "表示使用者讓別人重複。",
+    },
+  },
+  {
+    id: "q24",
+    target: "passive",
+    tags: ["心理受害", "被動", "人際"],
+    sentence: "何気なく言った一言を深読み ___ 、その後の関係がぎくしゃくしてしまった。",
+    options: ["して", "されて", "させて", "させられて"],
+    answer: "されて",
+    translation: "隨口說的一句話被過度解讀，之後關係變得尷尬。",
+    cue: "一言是被深読み的對象。",
+    explanation: "說話者的一句話受到他人解讀，造成不良結果，用被動。",
+    wrongNotes: {
+      して: "表示自己過度解讀。",
+      させて: "表示讓別人過度解讀。",
+      させられて: "表示被迫過度解讀，不合語意。",
+    },
+  },
+  {
+    id: "q25",
+    target: "causative",
+    tags: ["展示", "使役", "商務"],
+    sentence: "商品の魅力を伝えるには、説明を聞かせるだけでなく、実際に客に手に取って ___ 必要がある。",
+    options: ["見る", "見られる", "見せる", "見させられる"],
+    answer: "見せる",
+    translation: "要傳達商品魅力，不只要讓客人聽說明，也需要實際讓客人拿在手上看。",
+    cue: "「客に」表示讓客人做／看，這裡是促成體驗。",
+    explanation: "讓客人看或體驗商品，應用使役或使役相關表現。",
+    wrongNotes: {
+      見る: "表示客人自己看，但句型需要『讓客人看』。",
+      見られる: "表示被看或能看。",
+      見させられる: "表示被迫看，商務體驗語境不合。",
+    },
+  },
+  {
+    id: "q26",
+    target: "active",
+    tags: ["意志", "主動", "敘述"],
+    sentence: "誰かに頼まれたからではなく、彼は被災地の現状を自分の目で ___ ために現地へ向かった。",
+    options: ["見る", "見られる", "見させる", "見させられる"],
+    answer: "見る",
+    translation: "不是因為別人拜託，他是為了親眼看看災區現況而前往當地。",
+    cue: "「自分の目で」強調主語親自看。",
+    explanation: "主語自己看，所以用主動。",
+    wrongNotes: {
+      見られる: "可能或被動語感會偏離親自看的意思。",
+      見させる: "表示讓別人看。",
+      見させられる: "表示被迫看。",
+    },
+  },
+  {
+    id: "q27",
+    target: "passive",
+    tags: ["決定被動", "被動", "組織"],
+    sentence: "本人の意向を確認しないまま、異動先だけが先に ___ しまった。",
+    options: ["決めた", "決められて", "決めさせて", "決めさせられて"],
+    answer: "決められて",
+    translation: "還沒確認本人意願，調職地點就先被決定了。",
+    cue: "異動先是被決定的對象，且帶有不滿。",
+    explanation: "主語是決定事項，不是決定者，所以用被動。",
+    wrongNotes: {
+      決めた: "異動先不能自己決定。",
+      決めさせて: "表示讓別人決定。",
+      決めさせられて: "表示被迫決定，但主語不是人。",
+    },
+  },
+  {
+    id: "q28",
+    target: "causativePassive",
+    tags: ["文章語", "使役被動", "心理"],
+    sentence: "彼の話を聞いていると、こちらまで自分の生き方を ___ ような気持ちになる。",
+    options: ["考える", "考えられる", "考えさせる", "考えさせられる"],
+    answer: "考えさせられる",
+    translation: "聽他說話，連我都會不由得開始思考自己的生活方式。",
+    cue: "「考えさせられる」也可表示被某事觸動而不得不思考。",
+    explanation: "不是外力命令，而是內容自然引發思考，N1 常見抽象使役被動。",
+    wrongNotes: {
+      考える: "只是主動思考，少了被觸發的語感。",
+      考えられる: "可能或自發，但不如考えさせられる能表達受觸動。",
+      考えさせる: "表示我讓別人思考。",
+    },
+  },
+  {
+    id: "q29",
+    target: "causative",
+    tags: ["政策", "使役", "社會"],
+    sentence: "自治体は高齢者を孤立させないため、地域の活動に参加 ___ 仕組みを整えている。",
+    options: ["する", "される", "させる", "させられる"],
+    answer: "させる",
+    translation: "自治體為了不讓高齡者孤立，正在建立讓他們參與地方活動的機制。",
+    cue: "仕組みが人の行動を促す，重點是促成參與。",
+    explanation: "自治體設計制度讓高齡者參與活動，因此用使役。",
+    wrongNotes: {
+      する: "高齡者主動參與，少了制度促成的語感。",
+      される: "表示被參加，不自然。",
+      させられる: "表示被迫參加，但句意是防止孤立的安排。",
+    },
+  },
+  {
+    id: "q30",
+    target: "passive",
+    tags: ["尊敬干擾", "被動", "文章語"],
+    sentence: "この小説は発表当初こそ評価が低かったが、近年になって再び注目 ___ ようになった。",
+    options: ["する", "される", "させる", "させられる"],
+    answer: "される",
+    translation: "這部小說剛發表時評價不高，但近年又開始受到關注。",
+    cue: "作品是被關注的對象。",
+    explanation: "注目する的對象作主語時，用注目される。",
+    wrongNotes: {
+      する: "作品不能主動關注。",
+      させる: "表示作品讓別人關注，語法可能但不是固定自然表現。",
+      させられる: "表示被迫關注，主語和語意不合。",
+    },
+  },
+];
 
 let quiz = [];
 let currentIndex = 0;
@@ -75,16 +494,17 @@ let answers = [];
 let currentQuestion = null;
 
 const els = {
-  verbCount: document.querySelector("#verb-count"),
+  questionTotal: document.querySelector("#question-total"),
   form: document.querySelector("#settings-form"),
   questionCount: document.querySelector("#question-count"),
+  modeSelect: document.querySelector("#practice-mode"),
   quizPanel: document.querySelector("#quiz-panel"),
   resultPanel: document.querySelector("#result-panel"),
   progressLabel: document.querySelector("#progress-label"),
   scoreLabel: document.querySelector("#score-label"),
   progressBar: document.querySelector("#progress-bar"),
   modeTag: document.querySelector("#mode-tag"),
-  groupTag: document.querySelector("#group-tag"),
+  levelTag: document.querySelector("#level-tag"),
   questionText: document.querySelector("#question-text"),
   questionHint: document.querySelector("#question-hint"),
   cueButton: document.querySelector("#cue-button"),
@@ -98,96 +518,6 @@ const els = {
   weaknessReport: document.querySelector("#weakness-report"),
 };
 
-function buildVerb(dictionary, reading, meaning, group, phrase, action) {
-  const forms = conjugate(dictionary, group);
-  return {
-    id: dictionary,
-    dictionary,
-    reading,
-    meaning,
-    group,
-    phrase,
-    action,
-    passiveTopic: phrase.endsWith("を") ? `${phrase.slice(0, -1)}は` : null,
-    forms,
-    rules: buildRules(dictionary, group),
-  };
-}
-
-function conjugate(dictionary, group) {
-  if (group === "ichidan") {
-    const stem = dictionary.slice(0, -1);
-    return {
-      active: dictionary,
-      passive: `${stem}られる`,
-      causative: `${stem}させる`,
-      causativePassive: `${stem}させられる`,
-    };
-  }
-
-  if (group === "irregular") {
-    if (dictionary.endsWith("来る")) {
-      const base = dictionary.slice(0, -2);
-      return {
-        active: dictionary,
-        passive: `${base}来られる`,
-        causative: `${base}来させる`,
-        causativePassive: `${base}来させられる`,
-      };
-    }
-    const base = dictionary.slice(0, -2);
-    return {
-      active: dictionary,
-      passive: `${base}される`,
-      causative: `${base}させる`,
-      causativePassive: `${base}させられる`,
-    };
-  }
-
-  const last = dictionary.slice(-1);
-  const stem = dictionary.slice(0, -1) + A_ROW[last];
-  const longCausativePassive = `${stem}せられる`;
-  return {
-    active: dictionary,
-    passive: `${stem}れる`,
-    causative: `${stem}せる`,
-    causativePassive: last === "す" ? longCausativePassive : `${stem}される`,
-  };
-}
-
-function buildRules(dictionary, group) {
-  if (group === "ichidan") {
-    return {
-      passive: "一段動詞去掉「る」加「られる」。語感是「被別人做」。",
-      causative: "一段動詞去掉「る」加「させる」。語感是「讓某人做」。",
-      causativePassive: "一段動詞去掉「る」加「させられる」。語感是「被迫做」。",
-      tip: "看到「させられる」通常就是使役被動，不要只看到「られる」就判成被動。",
-    };
-  }
-  if (group === "irregular") {
-    if (dictionary.endsWith("来る")) {
-      return {
-        passive: "「来る」變「来られる」。讀音常是「こられる」。",
-        causative: "「来る」變「来させる」。讀音常是「こさせる」。",
-        causativePassive: "「来る」變「来させられる」。讀音常是「こさせられる」。",
-        tip: "來る系列要整組記，字面看起來相似但讀音會變成「こ」。",
-      };
-    }
-    return {
-      passive: "「する」變「される」。複合動詞如「勉強する」變「勉強される」。",
-      causative: "「する」變「させる」。複合動詞如「予約する」變「予約させる」。",
-      causativePassive: "「する」變「させられる」。這是很典型的使役被動形。",
-      tip: "する系列只要抓住 される／させる／させられる 三組形狀。",
-    };
-  }
-  return {
-    passive: "五段動詞把最後一音換成「あ段」再加「れる」。例：書く -> 書かれる。",
-    causative: "五段動詞把最後一音換成「あ段」再加「せる」。例：書く -> 書かせる。",
-    causativePassive: "五段使役被動常用縮約形「あ段 + される」。但「す」結尾多用「させられる」。",
-    tip: "五段先找字尾，再把它拉到「あ段」；う 要變 わ，不是 あ。",
-  };
-}
-
 function shuffle(items) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -197,173 +527,54 @@ function shuffle(items) {
   return copy;
 }
 
-function choice(items) {
-  return items[Math.floor(Math.random() * items.length)];
-}
-
-function getChecked(name) {
-  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
-}
-
 function startQuiz(event) {
   event.preventDefault();
-  const groups = getChecked("groups");
-  if (!groups.length) {
-    window.alert("至少選一種動詞類型。");
-    return;
-  }
-
-  const count = Math.min(60, Math.max(5, Number(els.questionCount.value) || 12));
+  const count = Math.min(QUESTION_BANK.length, Math.max(5, Number(els.questionCount.value) || 12));
   els.questionCount.value = count;
-  const pool = VERBS.filter((verb) => groups.includes(verb.group));
-  quiz = createQuiz(pool, count);
+  quiz = shuffle(QUESTION_BANK).slice(0, count);
   currentIndex = 0;
   answers = [];
   els.quizPanel.classList.remove("hidden");
   els.resultPanel.classList.add("hidden");
   renderQuestion();
-  window.scrollTo({ top: els.quizPanel.offsetTop - 8, behavior: "smooth" });
-}
-
-function createQuiz(pool, count) {
-  const orderedVerbs = shuffle(pool);
-  const targetOrder = shuffle(["active", "passive", "causative", "causativePassive"]);
-  const questions = [];
-  for (let i = 0; i < count; i += 1) {
-    const verb = orderedVerbs[i % orderedVerbs.length];
-    const target = targetOrder[i % targetOrder.length];
-    questions.push(clozeQuestion(verb, target, i));
-  }
-  return shuffle(questions);
-}
-
-function clozeQuestion(verb, target, index) {
-  const context = buildContext(verb, target);
-  return {
-    id: `${verb.id}-${index}-cloze`,
-    verb,
-    mode: "cloze",
-    target,
-    prompt: context.sentence,
-    hint: context.translation,
-    cue: context.cue,
-    explanation: context.explanation,
-    options: shuffle(["active", "passive", "causative", "causativePassive"]).map((key) => ({
-      key,
-      label: verb.forms[key],
-    })),
-    correct: target,
-  };
-}
-
-function buildContext(verb, target) {
-  const actor = choice(["田中さん", "山田さん", "新人", "学生", "弟"]);
-  const other = choice(["先生", "母", "先輩", "店長", "上司"]);
-  const action = verb.action;
-  const order = choice(["頼まれてもいないのに", "締め切り前なのに", "みんなが見ている前で"]);
-  const pressure = choice(["無理やり", "何度も断ったのに", "理由も聞かれずに"]);
-  const instruction = choice(["上司の指示で", "練習の一環として", "確認のために"]);
-  const passiveSentence = verb.passiveTopic
-    ? `${order}、${verb.passiveTopic}${other}に ___。`
-    : `${order}、${actor}は${other}に近くで${verb.phrase} ___ ので、集中できなかった。`;
-  const passiveTranslation = verb.passiveTopic
-    ? `${verb.passiveTopic.slice(0, -1)}被${other}${verb.meaning}。`
-    : `${actor}因為${other}在旁邊${action}而受到影響。`;
-  const contexts = {
-    active: [
-      {
-        sentence: `誰にも頼まれず、${actor}は自分の意思で${verb.phrase} ___。`,
-        translation: `${actor}自己主動${action}。`,
-        cue: "線索：誰にも頼まれず／自分の意思で，表示主語自己決定做。",
-        explanation: "句子沒有「被誰做」、也沒有「讓誰做」或「被迫」的意思，所以用主動形。",
-      },
-      {
-        sentence: `必要があると判断して、${actor}はその場で${verb.phrase} ___。`,
-        translation: `${actor}判斷有需要，所以當場主動${action}。`,
-        cue: "線索：必要があると判断して，主語自己判斷並行動。",
-        explanation: "主語是動作的發出者，情境不是受害或命令，因此選主動。",
-      },
-    ],
-    passive: [
-      {
-        sentence: passiveSentence,
-        translation: passiveTranslation,
-        cue: "線索：物／人 は B に，主語是被處理或受影響的一方。",
-        explanation: "主語不是自己做，也不是被逼去做，而是承受別人的動作，所以要用被動形。",
-      },
-      {
-        sentence: verb.passiveTopic ? `本人に確認しないまま、${verb.passiveTopic}みんなに ___。` : `大事な説明中に、${actor}は隣でみんなに${verb.phrase} ___ ので困った。`,
-        translation: verb.passiveTopic ? `沒有向本人確認，${verb.passiveTopic.slice(0, -1)}就被大家${verb.meaning}。` : `重要說明中，${actor}因為大家在旁邊${action}而受到影響。`,
-        cue: "線索：本人に確認しないまま／隣で，表示主語受到別人的動作影響。",
-        explanation: "這裡的主語是受影響者，不是被命令去做動作的人，因此是被動。",
-      },
-    ],
-    causative: [
-      {
-        sentence: `${other}は${instruction}、${actor}に${verb.phrase} ___。`,
-        translation: `${other}讓${actor}${action}。`,
-        cue: "線索：指示／練習／確認のために，主語安排別人做。",
-        explanation: "主語安排或要求別人做某動作，語感是「讓做」，所以用使役形。",
-      },
-      {
-        sentence: `${other}は失敗しないように、${actor}に何度も${verb.phrase} ___。`,
-        translation: `${other}為了練習，讓${actor}反覆${action}。`,
-        cue: "線索：失敗しないように／何度も，主語控制練習安排。",
-        explanation: "真正做動作的是「に」前後提到的人，但主語使其發生，所以是使役。",
-      },
-    ],
-    causativePassive: [
-      {
-        sentence: `${actor}は${other}に${pressure}${verb.phrase} ___。`,
-        translation: `${actor}被${other}要求，不得不${action}。`,
-        cue: "線索：無理やり／断ったのに，主語不情願但被迫做。",
-        explanation: "主語最後有做動作，但原因是別人逼他做，這是使役被動。",
-      },
-      {
-        sentence: `急いでいたのに、${actor}は${other}に予定を変えられて${verb.phrase} ___。`,
-        translation: `明明很忙，${actor}還是被${other}逼著${action}。`,
-        cue: "線索：急いでいたのに／予定を変えられて，帶有不情願和被迫。",
-        explanation: "不是單純被動，因為主語實際做了動作；不是單純使役，因為主語是被迫的一方。",
-      },
-    ],
-  };
-  return choice(contexts[target]);
 }
 
 function renderQuestion() {
   currentQuestion = quiz[currentIndex];
   const correctCount = answers.filter((item) => item.correct).length;
+  const isExamMode = els.modeSelect.value === "exam";
+
   els.progressLabel.textContent = `第 ${currentIndex + 1} 題 / ${quiz.length}`;
   els.scoreLabel.textContent = `答對 ${correctCount} 題`;
   els.progressBar.style.width = `${(currentIndex / quiz.length) * 100}%`;
-  els.modeTag.textContent = MODE_LABELS[currentQuestion.mode];
-  els.groupTag.textContent = GROUP_LABELS[currentQuestion.verb.group];
-  els.questionText.textContent = currentQuestion.prompt;
-  els.questionHint.textContent = currentQuestion.hint;
+  els.modeTag.textContent = isExamMode ? "模擬考" : "練習";
+  els.levelTag.textContent = "N1 風格";
+  els.questionText.textContent = currentQuestion.sentence;
+  els.questionHint.textContent = currentQuestion.translation;
   els.questionHint.classList.add("hidden");
   els.questionCue.textContent = currentQuestion.cue;
   els.questionCue.classList.add("hidden");
-  els.cueButton.classList.remove("hidden");
-  els.cueButton.textContent = "顯示線索";
+  els.cueButton.classList.toggle("hidden", isExamMode);
   els.feedback.classList.add("hidden");
   els.feedback.classList.remove("wrong");
   els.nextButton.classList.add("hidden");
   els.options.innerHTML = "";
 
-  currentQuestion.options.forEach((option) => {
+  shuffle(currentQuestion.options).forEach((option) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "option";
-    button.textContent = option.label;
-    button.dataset.key = option.key;
-    button.addEventListener("click", () => answerQuestion(option.key));
+    button.textContent = option;
+    button.dataset.value = option;
+    button.addEventListener("click", () => answerQuestion(option));
     els.options.append(button);
   });
+
   alignToQuiz();
 }
 
 function answerQuestion(selected) {
-  const isCorrect = selected === currentQuestion.correct;
+  const isCorrect = selected === currentQuestion.answer;
   answers.push({
     question: currentQuestion,
     selected,
@@ -372,8 +583,8 @@ function answerQuestion(selected) {
 
   [...els.options.children].forEach((button) => {
     button.disabled = true;
-    if (button.dataset.key === currentQuestion.correct) button.classList.add("correct");
-    if (button.dataset.key === selected && !isCorrect) button.classList.add("wrong");
+    if (button.dataset.value === currentQuestion.answer) button.classList.add("correct");
+    if (button.dataset.value === selected && !isCorrect) button.classList.add("wrong");
   });
 
   els.feedback.innerHTML = buildFeedback(currentQuestion, selected, isCorrect);
@@ -388,26 +599,21 @@ function answerQuestion(selected) {
 }
 
 function buildFeedback(question, selected, isCorrect) {
-  const verb = question.verb;
-  const correctLabel = answerLabel(question, question.correct);
-  const selectedLabel = answerLabel(question, selected);
-  const title = isCorrect ? "答對了" : `答錯了：正確答案是 ${verb.forms[question.target]}（${FORM_LABELS[question.target]}）`;
-  const targetRule = verb.rules[question.target] || verb.rules.tip;
-  return `
-    <h3>${title}</h3>
-    ${isCorrect ? `<p>你選的是「${correctLabel}」。</p>` : `<p>你選了「${selectedLabel}」。</p>`}
-    <p><strong>中文：</strong>${question.hint}</p>
-    <p><strong>情境判斷：</strong>${question.explanation}</p>
-    <p><strong>拆解：</strong>${verb.dictionary} -> ${verb.forms[question.target]}，${targetRule}</p>
-    <p><strong>辨識技巧：</strong>${verb.rules.tip}</p>
-    <p><strong>四型對照：</strong>主動 ${verb.forms.active} / 被動 ${verb.forms.passive} / 使役 ${verb.forms.causative} / 使役被動 ${verb.forms.causativePassive}</p>
-  `;
-}
+  const wrongItems = Object.entries(question.wrongNotes)
+    .filter(([option]) => option !== question.answer)
+    .map(([option, note]) => `<li><strong>${option}</strong>：${note}</li>`)
+    .join("");
 
-function answerLabel(question, key) {
-  if (FORM_LABELS[key]) return `${question.verb.forms[key]}（${FORM_LABELS[key]}）`;
-  const found = question.options.find((option) => option.key === key);
-  return found ? found.label : key;
+  return `
+    <h3>${isCorrect ? "答對了" : `答錯了：正確答案是 ${question.answer}（${FORM_LABELS[question.target]}）`}</h3>
+    <p><strong>中文：</strong>${question.translation}</p>
+    <p><strong>判斷核心：</strong>${question.explanation}</p>
+    <p><strong>線索：</strong>${question.cue}</p>
+    <div class="wrong-notes">
+      <strong>其他選項為什麼不自然</strong>
+      <ul>${wrongItems}</ul>
+    </div>
+  `;
 }
 
 function nextQuestion() {
@@ -422,13 +628,12 @@ function nextQuestion() {
 function showResult() {
   els.quizPanel.classList.add("hidden");
   els.resultPanel.classList.remove("hidden");
+
   const correct = answers.filter((item) => item.correct).length;
-  const accuracy = Math.round((correct / answers.length) * 100);
   const wrong = answers.filter((item) => !item.correct);
-  const byTarget = countBy(wrong, (item) => item.question.target);
-  const byGroup = countBy(wrong, (item) => item.question.verb.group);
-  const weakestTarget = topKey(byTarget);
-  const weakestGroup = topKey(byGroup);
+  const accuracy = Math.round((correct / answers.length) * 100);
+  const weakestType = topKey(countBy(wrong, (item) => item.question.target));
+  const weakestTag = topKey(countBy(wrong.flatMap((item) => item.question.tags), (tag) => tag));
 
   els.resultSummary.innerHTML = `
     <div class="metric">總題數<strong>${answers.length}</strong></div>
@@ -437,48 +642,44 @@ function showResult() {
     <div class="metric">需複習<strong>${wrong.length}</strong></div>
   `;
 
-  const tips = resultTips(weakestTarget, weakestGroup, wrong);
+  const tips = resultTips(weakestType, weakestTag, wrong.length);
   els.weaknessReport.innerHTML = `
     <h3>${wrong.length ? "最需要加強的地方" : "狀態很好"}</h3>
-    <p>${wrong.length ? `本輪最常錯在「${FORM_LABELS[weakestTarget]}」${weakestGroup ? `與「${GROUP_LABELS[weakestGroup]}動詞」` : ""}。` : "這輪沒有答錯，可以增加題數或只練使役被動。"}
-    </p>
+    <p>${wrong.length ? `這輪最容易混淆的是「${FORM_LABELS[weakestType]}」，語境標籤偏向「${weakestTag}」。` : "這輪沒有答錯。下一輪可切到模擬考模式，降低提示依賴。"}</p>
     <ul>${tips.map((tip) => `<li>${tip}</li>`).join("")}</ul>
   `;
   window.scrollTo({ top: els.resultPanel.offsetTop - 8, behavior: "smooth" });
 }
 
+function resultTips(type, tag, wrongCount) {
+  if (!wrongCount) {
+    return ["改用模擬考模式練習，先不看線索再答。", "答完後重讀錯項說明，確認自己不是靠直覺猜中。"];
+  }
+
+  const typeTips = {
+    active: "主動題通常有「自ら」「あえて」「判断して」等主體性線索，看到這些先排除被迫。",
+    passive: "被動題常見物作主語、評價來源、受害結果。問自己：主語是不是承受別人的動作？",
+    causative: "使役題不一定是強迫，也常表示允許、安排、訓練、促成。看誰在控制情境。",
+    causativePassive: "使役被動題重點是主語實際做了動作，但不是出於自願，常伴隨不滿、制度、空氣壓力。",
+  };
+
+  return [
+    typeTips[type],
+    `遇到「${tag}」類題目時，不要先看動詞形狀，先判斷句中誰控制局面、誰實際做動作、誰受影響。`,
+    "N1 題常用抽象語境包裝基本關係，答案通常藏在讓步、原因、評價來源或不本意結果裡。",
+  ].filter(Boolean);
+}
+
 function countBy(items, getter) {
   return items.reduce((acc, item) => {
     const key = getter(item);
-    acc[key] = (acc[key] || 0) + 1;
+    if (key) acc[key] = (acc[key] || 0) + 1;
     return acc;
   }, {});
 }
 
 function topKey(counts) {
   return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || "";
-}
-
-function resultTips(target, group, wrong) {
-  if (!wrong.length) {
-    return [
-      "下一輪可以把題數調到 25 題以上，測試是否真的穩定。",
-      "遇到長形如「させられる」時仍要慢慢拆，不要只憑尾巴猜。",
-    ];
-  }
-
-  const tips = {
-    passive: "被動的核心是「被做」：五段是「あ段 + れる」，一段是「去る + られる」。",
-    causative: "使役的核心是「讓做」：五段是「あ段 + せる」，一段是「去る + させる」。",
-    causativePassive: "使役被動的核心是「被迫做」：看到「させられる」或五段縮約「される」要特別停一下。",
-    active: "主動形通常就是辭書形；如果題目沒有被迫、被做、讓做的語感，先別過度變化。",
-  };
-  const groupTips = {
-    godan: "五段先看最後一個假名，再換成「あ段」；「買う」這類要變「買わ」，不是「買あ」。",
-    ichidan: "一段動詞先去掉「る」，再接固定尾巴；這比五段單純，但容易和可能形混在一起。",
-    irregular: "不規則建議整組背：する -> される／させる／させられる，来る -> 来られる／来させる／来させられる。",
-  };
-  return [tips[target], groupTips[group], "做題時先問自己：句子是「被做」、「讓做」、還是「被迫做」；語感判斷先於字尾判斷。"].filter(Boolean);
 }
 
 function resetPractice() {
@@ -502,4 +703,4 @@ els.nextButton.addEventListener("click", nextQuestion);
 els.restartButton.addEventListener("click", resetPractice);
 els.againButton.addEventListener("click", startQuiz);
 
-els.verbCount.textContent = VERBS.length;
+els.questionTotal.textContent = QUESTION_BANK.length;

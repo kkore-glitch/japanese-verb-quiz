@@ -33,7 +33,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -138,6 +139,7 @@ legend {
 }
 
 input[type="number"],
+select,
 .search {
   width: 100%;
   margin-top: 8px;
@@ -341,6 +343,23 @@ input[type="checkbox"] {
 .feedback p {
   margin: 7px 0;
   color: var(--ink);
+}
+
+.wrong-notes {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  padding: 12px;
+}
+
+.wrong-notes ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.wrong-notes li + li {
+  margin-top: 6px;
 }
 
 .quiz-actions {

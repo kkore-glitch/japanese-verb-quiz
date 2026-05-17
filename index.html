@@ -12,20 +12,20 @@
       <section class="hero" aria-labelledby="page-title">
         <div>
           <p class="eyebrow">主動・被動・使役・使役被動</p>
-          <h1 id="page-title">日文動詞型態互動練習</h1>
-          <p class="intro">讀情境、看助詞和語意，選出同一個動詞最適合的型態。</p>
+          <h1 id="page-title">N1 動詞型態情境練習</h1>
+          <p class="intro">讀完整語境，判斷主語、受影響者與控制者，再選出最自然的型態。</p>
         </div>
         <div class="hero-stats" aria-label="題庫摘要">
-          <span><strong id="verb-count">0</strong> 個動詞</span>
+          <span><strong id="question-total">0</strong> 題</span>
           <span><strong>4</strong> 種型態</span>
-          <span><strong>情境</strong> 填空</span>
+          <span><strong>N1</strong> 風格</span>
         </div>
       </section>
 
       <section class="panel controls" aria-labelledby="setup-title">
         <div>
           <h2 id="setup-title">練習設定</h2>
-          <p>選題數和動詞範圍後開始。每題都用例句填空，選項是同一個動詞的四種型態。</p>
+          <p>題目為原創 N1 風格情境題。練習模式可看線索，模擬考模式不顯示線索。</p>
         </div>
 
         <form id="settings-form" class="settings">
@@ -34,12 +34,13 @@
             <input id="question-count" type="number" inputmode="numeric" min="5" max="60" step="1" value="12">
           </label>
 
-          <fieldset>
-            <legend>動詞類型</legend>
-            <label><input type="checkbox" name="groups" value="godan" checked> 五段</label>
-            <label><input type="checkbox" name="groups" value="ichidan" checked> 一段</label>
-            <label><input type="checkbox" name="groups" value="irregular" checked> 不規則</label>
-          </fieldset>
+          <label>
+            模式
+            <select id="practice-mode">
+              <option value="practice">練習</option>
+              <option value="exam">模擬考</option>
+            </select>
+          </label>
 
           <button class="primary" type="submit">開始練習</button>
         </form>
@@ -57,7 +58,7 @@
         <article class="question-card">
           <div class="tag-row">
             <span id="mode-tag" class="tag">情境填空</span>
-            <span id="group-tag" class="tag muted">五段</span>
+            <span id="level-tag" class="tag muted">N1 風格</span>
           </div>
           <p id="question-text" class="question-text"></p>
           <p id="question-hint" class="hint hidden"></p>
