@@ -12,9 +12,7 @@ const GROUP_LABELS = {
 };
 
 const MODE_LABELS = {
-  identify: "判斷型態",
-  transform: "選出變化",
-  meaning: "判斷語感",
+  cloze: "情境填空",
 };
 
 const A_ROW = {
@@ -30,47 +28,47 @@ const A_ROW = {
 };
 
 const VERBS = [
-  ["書く", "かく", "寫", "godan"],
-  ["聞く", "きく", "聽、問", "godan"],
-  ["歩く", "あるく", "走路", "godan"],
-  ["働く", "はたらく", "工作", "godan"],
-  ["泳ぐ", "およぐ", "游泳", "godan"],
-  ["急ぐ", "いそぐ", "趕急", "godan"],
-  ["話す", "はなす", "說話", "godan"],
-  ["探す", "さがす", "尋找", "godan"],
-  ["待つ", "まつ", "等待", "godan"],
-  ["立つ", "たつ", "站立", "godan"],
-  ["死ぬ", "しぬ", "死亡", "godan"],
-  ["遊ぶ", "あそぶ", "玩", "godan"],
-  ["呼ぶ", "よぶ", "叫、邀請", "godan"],
-  ["読む", "よむ", "讀", "godan"],
-  ["飲む", "のむ", "喝", "godan"],
-  ["買う", "かう", "買", "godan"],
-  ["使う", "つかう", "使用", "godan"],
-  ["歌う", "うたう", "唱歌", "godan"],
-  ["売る", "うる", "賣", "godan"],
-  ["走る", "はしる", "跑", "godan"],
-  ["帰る", "かえる", "回去", "godan"],
-  ["切る", "きる", "切", "godan"],
-  ["見る", "みる", "看", "ichidan"],
-  ["食べる", "たべる", "吃", "ichidan"],
-  ["起きる", "おきる", "起床", "ichidan"],
-  ["寝る", "ねる", "睡覺", "ichidan"],
-  ["教える", "おしえる", "教", "ichidan"],
-  ["考える", "かんがえる", "思考", "ichidan"],
-  ["開ける", "あける", "打開", "ichidan"],
-  ["閉める", "しめる", "關上", "ichidan"],
-  ["借りる", "かりる", "借入", "ichidan"],
-  ["信じる", "しんじる", "相信", "ichidan"],
-  ["捨てる", "すてる", "丟掉", "ichidan"],
-  ["決める", "きめる", "決定", "ichidan"],
-  ["する", "する", "做", "irregular"],
-  ["勉強する", "べんきょうする", "讀書", "irregular"],
-  ["運動する", "うんどうする", "運動", "irregular"],
-  ["予約する", "よやくする", "預約", "irregular"],
-  ["来る", "くる", "來", "irregular"],
-  ["連れて来る", "つれてくる", "帶來", "irregular"],
-].map(([dictionary, reading, meaning, group]) => buildVerb(dictionary, reading, meaning, group));
+  ["書く", "かく", "寫", "godan", "手紙を", "寫信"],
+  ["聞く", "きく", "聽、問", "godan", "音楽を", "聽音樂"],
+  ["歩く", "あるく", "走路", "godan", "駅まで", "走到車站"],
+  ["働く", "はたらく", "工作", "godan", "休日も", "假日也工作"],
+  ["泳ぐ", "およぐ", "游泳", "godan", "プールで", "在泳池游泳"],
+  ["急ぐ", "いそぐ", "趕急", "godan", "駅まで", "趕去車站"],
+  ["話す", "はなす", "說話", "godan", "日本語を", "說日文"],
+  ["探す", "さがす", "尋找", "godan", "鍵を", "找鑰匙"],
+  ["待つ", "まつ", "等待", "godan", "駅前で", "在車站前等待"],
+  ["立つ", "たつ", "站立", "godan", "入口に", "站在入口"],
+  ["死ぬ", "しぬ", "死亡", "godan", "戦争で", "在戰爭中死去"],
+  ["遊ぶ", "あそぶ", "玩", "godan", "公園で", "在公園玩"],
+  ["呼ぶ", "よぶ", "叫、邀請", "godan", "名前を", "叫名字"],
+  ["読む", "よむ", "讀", "godan", "本を", "讀書"],
+  ["飲む", "のむ", "喝", "godan", "薬を", "吃藥"],
+  ["買う", "かう", "買", "godan", "新しい靴を", "買新鞋"],
+  ["使う", "つかう", "使用", "godan", "この道具を", "使用這個工具"],
+  ["歌う", "うたう", "唱歌", "godan", "歌を", "唱歌"],
+  ["売る", "うる", "賣", "godan", "古い本を", "賣舊書"],
+  ["走る", "はしる", "跑", "godan", "校庭を", "在操場跑"],
+  ["帰る", "かえる", "回去", "godan", "先に", "先回去"],
+  ["切る", "きる", "切", "godan", "野菜を", "切蔬菜"],
+  ["見る", "みる", "看", "ichidan", "映画を", "看電影"],
+  ["食べる", "たべる", "吃", "ichidan", "朝ご飯を", "吃早餐"],
+  ["起きる", "おきる", "起床", "ichidan", "朝六時に", "早上六點起床"],
+  ["寝る", "ねる", "睡覺", "ichidan", "早く", "早點睡"],
+  ["教える", "おしえる", "教", "ichidan", "文法を", "教文法"],
+  ["考える", "かんがえる", "思考", "ichidan", "解決方法を", "思考解決方法"],
+  ["開ける", "あける", "打開", "ichidan", "窓を", "打開窗戶"],
+  ["閉める", "しめる", "關上", "ichidan", "ドアを", "關門"],
+  ["借りる", "かりる", "借入", "ichidan", "お金を", "借錢"],
+  ["信じる", "しんじる", "相信", "ichidan", "友だちの話を", "相信朋友的話"],
+  ["捨てる", "すてる", "丟掉", "ichidan", "古い服を", "丟掉舊衣服"],
+  ["決める", "きめる", "決定", "ichidan", "予定を", "決定行程"],
+  ["する", "する", "做", "irregular", "掃除を", "打掃"],
+  ["勉強する", "べんきょうする", "讀書", "irregular", "漢字を", "讀漢字"],
+  ["運動する", "うんどうする", "運動", "irregular", "毎朝", "每天早上運動"],
+  ["予約する", "よやくする", "預約", "irregular", "レストランを", "預約餐廳"],
+  ["来る", "くる", "來", "irregular", "学校へ", "來學校"],
+  ["連れて来る", "つれてくる", "帶來", "irregular", "弟を", "帶弟弟來"],
+].map(([dictionary, reading, meaning, group, phrase, action]) => buildVerb(dictionary, reading, meaning, group, phrase, action));
 
 let quiz = [];
 let currentIndex = 0;
@@ -90,6 +88,7 @@ const els = {
   groupTag: document.querySelector("#group-tag"),
   questionText: document.querySelector("#question-text"),
   questionHint: document.querySelector("#question-hint"),
+  questionCue: document.querySelector("#question-cue"),
   options: document.querySelector("#answer-options"),
   feedback: document.querySelector("#feedback"),
   nextButton: document.querySelector("#next-button"),
@@ -101,7 +100,7 @@ const els = {
   tableSearch: document.querySelector("#table-search"),
 };
 
-function buildVerb(dictionary, reading, meaning, group) {
+function buildVerb(dictionary, reading, meaning, group, phrase, action) {
   const forms = conjugate(dictionary, group);
   return {
     id: dictionary,
@@ -109,6 +108,9 @@ function buildVerb(dictionary, reading, meaning, group) {
     reading,
     meaning,
     group,
+    phrase,
+    action,
+    passiveTopic: phrase.endsWith("を") ? `${phrase.slice(0, -1)}は` : null,
     forms,
     rules: buildRules(dictionary, group),
   };
@@ -212,16 +214,15 @@ function getChecked(name) {
 function startQuiz(event) {
   event.preventDefault();
   const groups = getChecked("groups");
-  const modes = getChecked("modes");
-  if (!groups.length || !modes.length) {
-    window.alert("至少選一種動詞類型和一種題型。");
+  if (!groups.length) {
+    window.alert("至少選一種動詞類型。");
     return;
   }
 
   const count = Math.min(60, Math.max(5, Number(els.questionCount.value) || 12));
   els.questionCount.value = count;
   const pool = VERBS.filter((verb) => groups.includes(verb.group));
-  quiz = createQuiz(pool, modes, count);
+  quiz = createQuiz(pool, count);
   currentIndex = 0;
   answers = [];
   els.quizPanel.classList.remove("hidden");
@@ -230,79 +231,106 @@ function startQuiz(event) {
   window.scrollTo({ top: els.quizPanel.offsetTop - 8, behavior: "smooth" });
 }
 
-function createQuiz(pool, modes, count) {
+function createQuiz(pool, count) {
   const orderedVerbs = shuffle(pool);
+  const targetOrder = shuffle(["active", "passive", "causative", "causativePassive"]);
   const questions = [];
   for (let i = 0; i < count; i += 1) {
     const verb = orderedVerbs[i % orderedVerbs.length];
-    const mode = modes[i % modes.length];
-    questions.push(buildQuestion(verb, mode, pool, i));
+    const target = targetOrder[i % targetOrder.length];
+    questions.push(clozeQuestion(verb, target, i));
   }
   return shuffle(questions);
 }
 
-function buildQuestion(verb, mode, pool, index) {
-  if (mode === "identify") return identifyQuestion(verb, index);
-  if (mode === "transform") return transformQuestion(verb, pool, index);
-  return meaningQuestion(verb, index);
-}
-
-function identifyQuestion(verb, index) {
-  const target = choice(["active", "passive", "causative", "causativePassive"]);
+function clozeQuestion(verb, target, index) {
+  const context = buildContext(verb, target);
   return {
-    id: `${verb.id}-${index}-identify`,
+    id: `${verb.id}-${index}-cloze`,
     verb,
-    mode: "identify",
+    mode: "cloze",
     target,
-    prompt: `「${verb.forms[target]}」是哪一種型態？`,
-    hint: `${verb.dictionary}（${verb.reading}）：${verb.meaning}`,
+    prompt: context.sentence,
+    hint: context.translation,
+    cue: context.cue,
+    explanation: context.explanation,
     options: shuffle(["active", "passive", "causative", "causativePassive"]).map((key) => ({
       key,
-      label: FORM_LABELS[key],
+      label: `${verb.forms[key]}　${FORM_LABELS[key]}`,
     })),
     correct: target,
   };
 }
 
-function transformQuestion(verb, pool, index) {
-  const target = choice(["passive", "causative", "causativePassive"]);
-  const distractors = shuffle(pool)
-    .filter((item) => item.id !== verb.id)
-    .flatMap((item) => [item.forms[target], item.forms.passive, item.forms.causative, item.forms.causativePassive])
-    .filter((form) => form !== verb.forms[target]);
-  const options = unique([verb.forms[target], ...distractors]).slice(0, 4);
-  return {
-    id: `${verb.id}-${index}-transform`,
-    verb,
-    mode: "transform",
-    target,
-    prompt: `請選出「${verb.dictionary}」的${FORM_LABELS[target]}形。`,
-    hint: `${GROUP_LABELS[verb.group]}動詞，意思：${verb.meaning}`,
-    options: shuffle(options).map((label) => ({ key: label, label })),
-    correct: verb.forms[target],
+function buildContext(verb, target) {
+  const actor = choice(["田中さん", "妹", "学生", "部長", "子ども"]);
+  const other = choice(["先生", "母", "友だち", "先輩", "店長"]);
+  const action = verb.action;
+  const passiveSentence = verb.passiveTopic
+    ? `${verb.passiveTopic}${other}に ___。`
+    : `${actor}は${other}に${verb.phrase} ___。`;
+  const passiveTranslation = verb.passiveTopic
+    ? `${verb.passiveTopic.slice(0, -1)}被${other}${verb.meaning}。`
+    : `${actor}因為${other}${action}而受到影響。`;
+  const contexts = {
+    active: [
+      {
+        sentence: `週末、${actor}は自分で${verb.phrase} ___。`,
+        translation: `${actor}自己主動${action}。`,
+        cue: "線索：自分で，表示動作者自己做。",
+        explanation: "句子沒有「被誰做」、也沒有「讓誰做」或「被迫」的意思，所以用主動形。",
+      },
+      {
+        sentence: `授業のあと、${actor}はよく${verb.phrase} ___。`,
+        translation: `${actor}課後常常主動${action}。`,
+        cue: "線索：主語自己進行習慣動作。",
+        explanation: "主語是動作的發出者，情境不是受害或命令，因此選主動。",
+      },
+    ],
+    passive: [
+      {
+        sentence: passiveSentence,
+        translation: passiveTranslation,
+        cue: "線索：A は B に，A 是承受動作的人。",
+        explanation: "「に」前面的人是動作來源，主語承受動作，所以要用被動形。",
+      },
+      {
+        sentence: verb.passiveTopic ? `会議で、${verb.passiveTopic}みんなに ___。` : `会議で、${actor}はみんなに${verb.phrase} ___。`,
+        translation: verb.passiveTopic ? `在會議上，${verb.passiveTopic.slice(0, -1)}被大家${verb.meaning}。` : `在會議上，${actor}因為大家${action}而受到影響。`,
+        cue: "線索：みんなに，表示被大家如此對待。",
+        explanation: "主語不是主動做，而是被其他人對待，應選被動。",
+      },
+    ],
+    causative: [
+      {
+        sentence: `${other}は${actor}に${verb.phrase} ___。`,
+        translation: `${other}讓${actor}${action}。`,
+        cue: "線索：上位者／他人讓某人做。",
+        explanation: "主語安排或要求別人做某動作，語感是「讓做」，所以用使役形。",
+      },
+      {
+        sentence: `${other}は練習のために${actor}に何度も${verb.phrase} ___。`,
+        translation: `${other}為了練習，讓${actor}反覆${action}。`,
+        cue: "線索：に + 動作者，主語讓對方做。",
+        explanation: "真正做動作的是「に」前後提到的人，但主語使其發生，所以是使役。",
+      },
+    ],
+    causativePassive: [
+      {
+        sentence: `${actor}は${other}に${verb.phrase} ___。`,
+        translation: `${actor}被${other}要求，不得不${action}。`,
+        cue: "線索：被迫／不得不，主語不情願地做。",
+        explanation: "主語最後有做動作，但原因是別人逼他做，這是使役被動。",
+      },
+      {
+        sentence: `忙しいのに、${actor}は${other}に${verb.phrase} ___。`,
+        translation: `明明很忙，${actor}還是被${other}逼著${action}。`,
+        cue: "線索：忙しいのに，帶有不情願和被要求的感覺。",
+        explanation: "不是單純被動，因為主語實際做了動作；不是單純使役，因為主語是被迫的一方。",
+      },
+    ],
   };
-}
-
-function meaningQuestion(verb, index) {
-  const target = choice(["passive", "causative", "causativePassive"]);
-  const meanings = {
-    passive: `被別人${verb.meaning}`,
-    causative: `讓某人${verb.meaning}`,
-    causativePassive: `被迫${verb.meaning}`,
-  };
-  return {
-    id: `${verb.id}-${index}-meaning`,
-    verb,
-    mode: "meaning",
-    target,
-    prompt: `「${verb.forms[target]}」最接近哪一種語感？`,
-    hint: `${verb.dictionary}（${verb.reading}）`,
-    options: shuffle(["passive", "causative", "causativePassive", "active"]).map((key) => ({
-      key,
-      label: key === "active" ? `自己主動${verb.meaning}` : meanings[key],
-    })),
-    correct: target,
-  };
+  return choice(contexts[target]);
 }
 
 function renderQuestion() {
@@ -315,6 +343,7 @@ function renderQuestion() {
   els.groupTag.textContent = GROUP_LABELS[currentQuestion.verb.group];
   els.questionText.textContent = currentQuestion.prompt;
   els.questionHint.textContent = currentQuestion.hint;
+  els.questionCue.textContent = currentQuestion.cue;
   els.feedback.classList.add("hidden");
   els.feedback.classList.remove("wrong");
   els.nextButton.classList.add("hidden");
@@ -358,11 +387,12 @@ function buildFeedback(question, selected, isCorrect) {
   const verb = question.verb;
   const correctLabel = answerLabel(question, question.correct);
   const selectedLabel = answerLabel(question, selected);
-  const title = isCorrect ? "答對了" : `答錯了：正確答案是 ${correctLabel}`;
+  const title = isCorrect ? "答對了" : `答錯了：正確答案是 ${verb.forms[question.target]}（${FORM_LABELS[question.target]}）`;
   const targetRule = verb.rules[question.target] || verb.rules.tip;
   return `
     <h3>${title}</h3>
     ${isCorrect ? `<p>你選的是「${correctLabel}」。</p>` : `<p>你選了「${selectedLabel}」。</p>`}
+    <p><strong>情境判斷：</strong>${question.explanation}</p>
     <p><strong>拆解：</strong>${verb.dictionary} -> ${verb.forms[question.target]}，${targetRule}</p>
     <p><strong>辨識技巧：</strong>${verb.rules.tip}</p>
     <p><strong>四型對照：</strong>主動 ${verb.forms.active} / 被動 ${verb.forms.passive} / 使役 ${verb.forms.causative} / 使役被動 ${verb.forms.causativePassive}</p>
@@ -370,8 +400,7 @@ function buildFeedback(question, selected, isCorrect) {
 }
 
 function answerLabel(question, key) {
-  if (question.mode === "transform") return key;
-  if (FORM_LABELS[key]) return FORM_LABELS[key];
+  if (FORM_LABELS[key]) return `${question.verb.forms[key]}（${FORM_LABELS[key]}）`;
   const found = question.options.find((option) => option.key === key);
   return found ? found.label : key;
 }

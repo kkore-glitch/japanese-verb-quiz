@@ -125,7 +125,7 @@ h2 {
 
 .settings {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
   gap: 12px;
   align-items: end;
 }
@@ -260,13 +260,24 @@ input[type="checkbox"] {
 .question-text {
   margin: 18px 0 8px;
   color: var(--ink) !important;
-  font-size: clamp(1.35rem, 6vw, 2.35rem);
+  font-size: clamp(1.25rem, 5.5vw, 2.2rem);
   font-weight: 850;
   line-height: 1.25;
 }
 
-.hint {
+.hint,
+.cue {
   margin: 0 0 16px;
+}
+
+.cue {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fbf8;
+  color: var(--accent-dark) !important;
+  padding: 10px 12px;
+  font-weight: 800;
 }
 
 .options {

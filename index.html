@@ -13,19 +13,19 @@
         <div>
           <p class="eyebrow">主動・被動・使役・使役被動</p>
           <h1 id="page-title">日文動詞型態互動練習</h1>
-          <p class="intro">用大量動詞做混合判斷，答錯時直接看規則、語感和拆解。</p>
+          <p class="intro">讀情境、看助詞和語意，選出同一個動詞最適合的型態。</p>
         </div>
         <div class="hero-stats" aria-label="題庫摘要">
           <span><strong id="verb-count">0</strong> 個動詞</span>
           <span><strong>4</strong> 種型態</span>
-          <span><strong>3</strong> 種題型</span>
+          <span><strong>情境</strong> 填空</span>
         </div>
       </section>
 
       <section class="panel controls" aria-labelledby="setup-title">
         <div>
           <h2 id="setup-title">練習設定</h2>
-          <p>選題數、範圍和題型後開始。每次會洗牌，並盡量平均抽不同動詞。</p>
+          <p>選題數和動詞範圍後開始。每題都用例句填空，選項是同一個動詞的四種型態。</p>
         </div>
 
         <form id="settings-form" class="settings">
@@ -39,13 +39,6 @@
             <label><input type="checkbox" name="groups" value="godan" checked> 五段</label>
             <label><input type="checkbox" name="groups" value="ichidan" checked> 一段</label>
             <label><input type="checkbox" name="groups" value="irregular" checked> 不規則</label>
-          </fieldset>
-
-          <fieldset>
-            <legend>題型</legend>
-            <label><input type="checkbox" name="modes" value="identify" checked> 判斷型態</label>
-            <label><input type="checkbox" name="modes" value="transform" checked> 選出變化</label>
-            <label><input type="checkbox" name="modes" value="meaning" checked> 判斷語感</label>
           </fieldset>
 
           <button class="primary" type="submit">開始練習</button>
@@ -63,11 +56,12 @@
 
         <article class="question-card">
           <div class="tag-row">
-            <span id="mode-tag" class="tag">判斷型態</span>
+            <span id="mode-tag" class="tag">情境填空</span>
             <span id="group-tag" class="tag muted">五段</span>
           </div>
           <p id="question-text" class="question-text"></p>
           <p id="question-hint" class="hint"></p>
+          <p id="question-cue" class="cue"></p>
           <div id="answer-options" class="options"></div>
         </article>
 
