@@ -38,7 +38,6 @@ const VERBS = [
   ["探す", "さがす", "尋找", "godan", "鍵を", "找鑰匙"],
   ["待つ", "まつ", "等待", "godan", "駅前で", "在車站前等待"],
   ["立つ", "たつ", "站立", "godan", "入口に", "站在入口"],
-  ["死ぬ", "しぬ", "死亡", "godan", "戦争で", "在戰爭中死去"],
   ["遊ぶ", "あそぶ", "玩", "godan", "公園で", "在公園玩"],
   ["呼ぶ", "よぶ", "叫、邀請", "godan", "名前を", "叫名字"],
   ["読む", "よむ", "讀", "godan", "本を", "讀書"],
@@ -97,8 +96,6 @@ const els = {
   againButton: document.querySelector("#again-button"),
   resultSummary: document.querySelector("#result-summary"),
   weaknessReport: document.querySelector("#weakness-report"),
-  tableBody: document.querySelector("#verb-table"),
-  tableSearch: document.querySelector("#table-search"),
 };
 
 function buildVerb(dictionary, reading, meaning, group, phrase, action) {
@@ -204,10 +201,6 @@ function choice(items) {
   return items[Math.floor(Math.random() * items.length)];
 }
 
-function unique(items) {
-  return [...new Set(items)];
-}
-
 function getChecked(name) {
   return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
 }
@@ -264,27 +257,30 @@ function clozeQuestion(verb, target, index) {
 }
 
 function buildContext(verb, target) {
-  const actor = choice(["田中さん", "妹", "学生", "部長", "子ども"]);
-  const other = choice(["先生", "母", "友だち", "先輩", "店長"]);
+  const actor = choice(["田中さん", "山田さん", "新人", "学生", "弟"]);
+  const other = choice(["先生", "母", "先輩", "店長", "上司"]);
   const action = verb.action;
+  const order = choice(["頼まれてもいないのに", "締め切り前なのに", "みんなが見ている前で"]);
+  const pressure = choice(["無理やり", "何度も断ったのに", "理由も聞かれずに"]);
+  const instruction = choice(["上司の指示で", "練習の一環として", "確認のために"]);
   const passiveSentence = verb.passiveTopic
-    ? `${verb.passiveTopic}${other}に ___。`
-    : `${actor}は${other}に${verb.phrase} ___。`;
+    ? `${order}、${verb.passiveTopic}${other}に ___。`
+    : `${order}、${actor}は${other}に近くで${verb.phrase} ___ ので、集中できなかった。`;
   const passiveTranslation = verb.passiveTopic
     ? `${verb.passiveTopic.slice(0, -1)}被${other}${verb.meaning}。`
-    : `${actor}因為${other}${action}而受到影響。`;
+    : `${actor}因為${other}在旁邊${action}而受到影響。`;
   const contexts = {
     active: [
       {
-        sentence: `週末、${actor}は自分で${verb.phrase} ___。`,
+        sentence: `誰にも頼まれず、${actor}は自分の意思で${verb.phrase} ___。`,
         translation: `${actor}自己主動${action}。`,
-        cue: "線索：自分で，表示動作者自己做。",
+        cue: "線索：誰にも頼まれず／自分の意思で，表示主語自己決定做。",
         explanation: "句子沒有「被誰做」、也沒有「讓誰做」或「被迫」的意思，所以用主動形。",
       },
       {
-        sentence: `授業のあと、${actor}はよく${verb.phrase} ___。`,
-        translation: `${actor}課後常常主動${action}。`,
-        cue: "線索：主語自己進行習慣動作。",
+        sentence: `必要があると判断して、${actor}はその場で${verb.phrase} ___。`,
+        translation: `${actor}判斷有需要，所以當場主動${action}。`,
+        cue: "線索：必要があると判断して，主語自己判斷並行動。",
         explanation: "主語是動作的發出者，情境不是受害或命令，因此選主動。",
       },
     ],
@@ -292,41 +288,41 @@ function buildContext(verb, target) {
       {
         sentence: passiveSentence,
         translation: passiveTranslation,
-        cue: "線索：A は B に，A 是承受動作的人。",
-        explanation: "「に」前面的人是動作來源，主語承受動作，所以要用被動形。",
+        cue: "線索：物／人 は B に，主語是被處理或受影響的一方。",
+        explanation: "主語不是自己做，也不是被逼去做，而是承受別人的動作，所以要用被動形。",
       },
       {
-        sentence: verb.passiveTopic ? `会議で、${verb.passiveTopic}みんなに ___。` : `会議で、${actor}はみんなに${verb.phrase} ___。`,
-        translation: verb.passiveTopic ? `在會議上，${verb.passiveTopic.slice(0, -1)}被大家${verb.meaning}。` : `在會議上，${actor}因為大家${action}而受到影響。`,
-        cue: "線索：みんなに，表示被大家如此對待。",
-        explanation: "主語不是主動做，而是被其他人對待，應選被動。",
+        sentence: verb.passiveTopic ? `本人に確認しないまま、${verb.passiveTopic}みんなに ___。` : `大事な説明中に、${actor}は隣でみんなに${verb.phrase} ___ ので困った。`,
+        translation: verb.passiveTopic ? `沒有向本人確認，${verb.passiveTopic.slice(0, -1)}就被大家${verb.meaning}。` : `重要說明中，${actor}因為大家在旁邊${action}而受到影響。`,
+        cue: "線索：本人に確認しないまま／隣で，表示主語受到別人的動作影響。",
+        explanation: "這裡的主語是受影響者，不是被命令去做動作的人，因此是被動。",
       },
     ],
     causative: [
       {
-        sentence: `${other}は${actor}に${verb.phrase} ___。`,
+        sentence: `${other}は${instruction}、${actor}に${verb.phrase} ___。`,
         translation: `${other}讓${actor}${action}。`,
-        cue: "線索：上位者／他人讓某人做。",
+        cue: "線索：指示／練習／確認のために，主語安排別人做。",
         explanation: "主語安排或要求別人做某動作，語感是「讓做」，所以用使役形。",
       },
       {
-        sentence: `${other}は練習のために${actor}に何度も${verb.phrase} ___。`,
+        sentence: `${other}は失敗しないように、${actor}に何度も${verb.phrase} ___。`,
         translation: `${other}為了練習，讓${actor}反覆${action}。`,
-        cue: "線索：に + 動作者，主語讓對方做。",
+        cue: "線索：失敗しないように／何度も，主語控制練習安排。",
         explanation: "真正做動作的是「に」前後提到的人，但主語使其發生，所以是使役。",
       },
     ],
     causativePassive: [
       {
-        sentence: `${actor}は${other}に${verb.phrase} ___。`,
+        sentence: `${actor}は${other}に${pressure}${verb.phrase} ___。`,
         translation: `${actor}被${other}要求，不得不${action}。`,
-        cue: "線索：被迫／不得不，主語不情願地做。",
+        cue: "線索：無理やり／断ったのに，主語不情願但被迫做。",
         explanation: "主語最後有做動作，但原因是別人逼他做，這是使役被動。",
       },
       {
-        sentence: `忙しいのに、${actor}は${other}に${verb.phrase} ___。`,
+        sentence: `急いでいたのに、${actor}は${other}に予定を変えられて${verb.phrase} ___。`,
         translation: `明明很忙，${actor}還是被${other}逼著${action}。`,
-        cue: "線索：忙しいのに，帶有不情願和被要求的感覺。",
+        cue: "線索：急いでいたのに／予定を変えられて，帶有不情願和被迫。",
         explanation: "不是單純被動，因為主語實際做了動作；不是單純使役，因為主語是被迫的一方。",
       },
     ],
@@ -344,6 +340,7 @@ function renderQuestion() {
   els.groupTag.textContent = GROUP_LABELS[currentQuestion.verb.group];
   els.questionText.textContent = currentQuestion.prompt;
   els.questionHint.textContent = currentQuestion.hint;
+  els.questionHint.classList.add("hidden");
   els.questionCue.textContent = currentQuestion.cue;
   els.questionCue.classList.add("hidden");
   els.cueButton.classList.remove("hidden");
@@ -362,6 +359,7 @@ function renderQuestion() {
     button.addEventListener("click", () => answerQuestion(option.key));
     els.options.append(button);
   });
+  alignToQuiz();
 }
 
 function answerQuestion(selected) {
@@ -381,10 +379,12 @@ function answerQuestion(selected) {
   els.feedback.innerHTML = buildFeedback(currentQuestion, selected, isCorrect);
   els.feedback.classList.toggle("wrong", !isCorrect);
   els.feedback.classList.remove("hidden");
+  els.questionHint.classList.remove("hidden");
   els.nextButton.textContent = currentIndex === quiz.length - 1 ? "看分析" : "下一題";
   els.nextButton.classList.remove("hidden");
   els.progressBar.style.width = `${((currentIndex + 1) / quiz.length) * 100}%`;
   els.scoreLabel.textContent = `答對 ${answers.filter((item) => item.correct).length} 題`;
+  alignToQuiz();
 }
 
 function buildFeedback(question, selected, isCorrect) {
@@ -396,6 +396,7 @@ function buildFeedback(question, selected, isCorrect) {
   return `
     <h3>${title}</h3>
     ${isCorrect ? `<p>你選的是「${correctLabel}」。</p>` : `<p>你選了「${selectedLabel}」。</p>`}
+    <p><strong>中文：</strong>${question.hint}</p>
     <p><strong>情境判斷：</strong>${question.explanation}</p>
     <p><strong>拆解：</strong>${verb.dictionary} -> ${verb.forms[question.target]}，${targetRule}</p>
     <p><strong>辨識技巧：</strong>${verb.rules.tip}</p>
@@ -480,64 +481,16 @@ function resultTips(target, group, wrong) {
   return [tips[target], groupTips[group], "做題時先問自己：句子是「被做」、「讓做」、還是「被迫做」；語感判斷先於字尾判斷。"].filter(Boolean);
 }
 
-function renderTable(filter = "") {
-  const query = filter.trim().toLowerCase();
-  els.tableBody.innerHTML = "";
-  VERBS.filter((verb) => matchesVerb(verb, query)).forEach((verb) => {
-    const row = document.createElement("tr");
-    row.innerHTML = `
-      <td><div class="verb-main">${verb.dictionary}</div><div class="reading">${verb.reading}</div></td>
-      <td>${verb.meaning}</td>
-      <td>${GROUP_LABELS[verb.group]}</td>
-      <td>${verb.forms.active}</td>
-      <td>${verb.forms.passive}</td>
-      <td>${verb.forms.causative}</td>
-      <td>${verb.forms.causativePassive}</td>
-    `;
-    row.addEventListener("click", () => toggleDetails(row, verb));
-    els.tableBody.append(row);
-  });
-}
-
-function matchesVerb(verb, query) {
-  if (!query) return true;
-  return [
-    verb.dictionary,
-    verb.reading,
-    verb.meaning,
-    GROUP_LABELS[verb.group],
-    verb.group,
-    ...Object.values(FORM_LABELS),
-    ...Object.values(verb.forms),
-  ].some((text) => text.toLowerCase().includes(query));
-}
-
-function toggleDetails(row, verb) {
-  const next = row.nextElementSibling;
-  if (next?.classList.contains("details-row")) {
-    next.remove();
-    return;
-  }
-  document.querySelectorAll(".details-row").forEach((item) => item.remove());
-  const detail = document.createElement("tr");
-  detail.className = "details-row";
-  detail.innerHTML = `
-    <td colspan="7">
-      <div class="rule-grid">
-        <div><strong>被動</strong><br>${verb.rules.passive}</div>
-        <div><strong>使役</strong><br>${verb.rules.causative}</div>
-        <div><strong>使役被動</strong><br>${verb.rules.causativePassive}</div>
-        <div><strong>技巧</strong><br>${verb.rules.tip}</div>
-      </div>
-    </td>
-  `;
-  row.after(detail);
-}
-
 function resetPractice() {
   els.quizPanel.classList.add("hidden");
   els.resultPanel.classList.add("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function alignToQuiz() {
+  window.requestAnimationFrame(() => {
+    els.quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 els.form.addEventListener("submit", startQuiz);
@@ -548,7 +501,5 @@ els.cueButton.addEventListener("click", () => {
 els.nextButton.addEventListener("click", nextQuestion);
 els.restartButton.addEventListener("click", resetPractice);
 els.againButton.addEventListener("click", startQuiz);
-els.tableSearch.addEventListener("input", (event) => renderTable(event.target.value));
 
 els.verbCount.textContent = VERBS.length;
-renderTable();

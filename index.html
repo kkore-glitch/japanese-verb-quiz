@@ -60,7 +60,7 @@
             <span id="group-tag" class="tag muted">五段</span>
           </div>
           <p id="question-text" class="question-text"></p>
-          <p id="question-hint" class="hint"></p>
+          <p id="question-hint" class="hint hidden"></p>
           <button id="cue-button" class="hint-button" type="button">顯示線索</button>
           <p id="question-cue" class="cue hidden"></p>
           <div id="answer-options" class="options"></div>
@@ -81,32 +81,6 @@
         <div id="result-summary" class="result-grid"></div>
         <div id="weakness-report" class="weakness"></div>
         <button id="again-button" class="primary" type="button">再練一輪</button>
-      </section>
-
-      <section class="panel table-panel" aria-labelledby="table-title">
-        <div class="table-header">
-          <div>
-            <h2 id="table-title">互動變化表</h2>
-            <p>輸入動詞、意思或類型快速查。點任一列可展開規則說明。</p>
-          </div>
-          <input id="table-search" class="search" type="search" placeholder="搜尋：書く、被動、吃、五段">
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>動詞</th>
-                <th>意思</th>
-                <th>類型</th>
-                <th>主動</th>
-                <th>被動</th>
-                <th>使役</th>
-                <th>使役被動</th>
-              </tr>
-            </thead>
-            <tbody id="verb-table"></tbody>
-          </table>
-        </div>
       </section>
     </main>
 
