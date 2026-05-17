@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f2ea">
+    <title>日文動詞型態練習</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">主動・被動・使役・使役被動</p>
+          <h1 id="page-title">日文動詞型態互動練習</h1>
+          <p class="intro">用大量動詞做混合判斷，答錯時直接看規則、語感和拆解。</p>
+        </div>
+        <div class="hero-stats" aria-label="題庫摘要">
+          <span><strong id="verb-count">0</strong> 個動詞</span>
+          <span><strong>4</strong> 種型態</span>
+          <span><strong>3</strong> 種題型</span>
+        </div>
+      </section>
+
+      <section class="panel controls" aria-labelledby="setup-title">
+        <div>
+          <h2 id="setup-title">練習設定</h2>
+          <p>選題數、範圍和題型後開始。每次會洗牌，並盡量平均抽不同動詞。</p>
+        </div>
+
+        <form id="settings-form" class="settings">
+          <label>
+            題目數量
+            <input id="question-count" type="number" inputmode="numeric" min="5" max="60" step="1" value="12">
+          </label>
+
+          <fieldset>
+            <legend>動詞類型</legend>
+            <label><input type="checkbox" name="groups" value="godan" checked> 五段</label>
+            <label><input type="checkbox" name="groups" value="ichidan" checked> 一段</label>
+            <label><input type="checkbox" name="groups" value="irregular" checked> 不規則</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>題型</legend>
+            <label><input type="checkbox" name="modes" value="identify" checked> 判斷型態</label>
+            <label><input type="checkbox" name="modes" value="transform" checked> 選出變化</label>
+            <label><input type="checkbox" name="modes" value="meaning" checked> 判斷語感</label>
+          </fieldset>
+
+          <button class="primary" type="submit">開始練習</button>
+        </form>
+      </section>
+
+      <section id="quiz-panel" class="panel quiz hidden" aria-live="polite">
+        <div class="progress-row">
+          <span id="progress-label">第 1 題</span>
+          <span id="score-label">答對 0 題</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </div>
+
+        <article class="question-card">
+          <div class="tag-row">
+            <span id="mode-tag" class="tag">判斷型態</span>
+            <span id="group-tag" class="tag muted">五段</span>
+          </div>
+          <p id="question-text" class="question-text"></p>
+          <p id="question-hint" class="hint"></p>
+          <div id="answer-options" class="options"></div>
+        </article>
+
+        <div id="feedback" class="feedback hidden"></div>
+        <div class="quiz-actions">
+          <button id="next-button" class="primary hidden" type="button">下一題</button>
+          <button id="restart-button" class="secondary" type="button">重新設定</button>
+        </div>
+      </section>
+
+      <section id="result-panel" class="panel result hidden" aria-labelledby="result-title">
+        <div>
+          <p class="eyebrow">練習結果</p>
+          <h2 id="result-title">本次分析</h2>
+        </div>
+        <div id="result-summary" class="result-grid"></div>
+        <div id="weakness-report" class="weakness"></div>
+        <button id="again-button" class="primary" type="button">再練一輪</button>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <div class="table-header">
+          <div>
+            <h2 id="table-title">互動變化表</h2>
+            <p>輸入動詞、意思或類型快速查。點任一列可展開規則說明。</p>
+          </div>
+          <input id="table-search" class="search" type="search" placeholder="搜尋：書く、被動、吃、五段">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>動詞</th>
+                <th>意思</th>
+                <th>類型</th>
+                <th>主動</th>
+                <th>被動</th>
+                <th>使役</th>
+                <th>使役被動</th>
+              </tr>
+            </thead>
+            <tbody id="verb-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
