@@ -88,6 +88,7 @@ const els = {
   groupTag: document.querySelector("#group-tag"),
   questionText: document.querySelector("#question-text"),
   questionHint: document.querySelector("#question-hint"),
+  cueButton: document.querySelector("#cue-button"),
   questionCue: document.querySelector("#question-cue"),
   options: document.querySelector("#answer-options"),
   feedback: document.querySelector("#feedback"),
@@ -256,7 +257,7 @@ function clozeQuestion(verb, target, index) {
     explanation: context.explanation,
     options: shuffle(["active", "passive", "causative", "causativePassive"]).map((key) => ({
       key,
-      label: `${verb.forms[key]}　${FORM_LABELS[key]}`,
+      label: verb.forms[key],
     })),
     correct: target,
   };
@@ -344,6 +345,9 @@ function renderQuestion() {
   els.questionText.textContent = currentQuestion.prompt;
   els.questionHint.textContent = currentQuestion.hint;
   els.questionCue.textContent = currentQuestion.cue;
+  els.questionCue.classList.add("hidden");
+  els.cueButton.classList.remove("hidden");
+  els.cueButton.textContent = "顯示線索";
   els.feedback.classList.add("hidden");
   els.feedback.classList.remove("wrong");
   els.nextButton.classList.add("hidden");
@@ -537,6 +541,10 @@ function resetPractice() {
 }
 
 els.form.addEventListener("submit", startQuiz);
+els.cueButton.addEventListener("click", () => {
+  els.questionCue.classList.remove("hidden");
+  els.cueButton.classList.add("hidden");
+});
 els.nextButton.addEventListener("click", nextQuestion);
 els.restartButton.addEventListener("click", resetPractice);
 els.againButton.addEventListener("click", startQuiz);
